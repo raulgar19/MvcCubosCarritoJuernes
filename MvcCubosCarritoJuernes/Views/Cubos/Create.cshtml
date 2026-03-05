@@ -1,0 +1,37 @@
+﻿@model Cubo
+
+<h1>Crear Nuevo Cubo</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input name="Nombre" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Modelo</label>
+                <input name="Modelo" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Marca</label>
+                <input name="Marca" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Imagen</label>
+                <input name="imagen" type="file" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Precio</label>
+                <input name="Precio" type="number" class="form-control" />
+            </div>
+
+            <button type="submit" class="btn btn-info">Crear</button>
+            <a asp-controller="Cubos" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

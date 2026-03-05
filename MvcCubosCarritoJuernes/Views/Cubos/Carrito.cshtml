@@ -1,0 +1,43 @@
+﻿@model List<Cubo>
+
+<h1>Mi Carrito de Compras</h1>
+<hr />
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-info">
+        <h4>Tu carrito está vacío</h4>
+        <p>No hay cubos en tu carrito. <a asp-controller="Cubos" asp-action="Index" class="alert-link">Ir a la tienda</a></p>
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var cubo in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="~/images/@cubo.Imagen" class="card-img-top" alt="@cubo.Nombre" style="height: 250px; object-fit: contain;">
+                    <div class="card-body">
+                        <h5 class="card-title">@cubo.Nombre</h5>
+                        <p class="card-text">
+                            <strong>Modelo:</strong> @cubo.Modelo<br />
+                            <strong>Marca:</strong> @cubo.Marca<br />
+                            <strong>Precio:</strong> @cubo.Precio.ToString("C")
+                        </p>
+                        <div class="d-flex justify-content-between">
+                            <a asp-controller="Cubos" asp-action="Detalles" asp-route-id="@cubo.IdCubo" class="btn btn-primary btn-sm">Ver Detalles</a>
+                            <a asp-controller="Cubos" asp-action="DeleteCarrito" asp-route-id="@cubo.IdCubo" class="btn btn-danger btn-sm">Eliminar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    
+    <div class="mt-4">
+        <h3>Total: @Model.Sum(c => c.Precio).ToString("C")</h3>
+        <a asp-controller="Cubos" asp-action="Index" class="btn btn-secondary">Seguir Comprando</a>
+        <a asp-controller="Cubos" asp-action="FinalizarCompra" class="btn btn-success">Finalizar Compra</a>
+    </div>
+}

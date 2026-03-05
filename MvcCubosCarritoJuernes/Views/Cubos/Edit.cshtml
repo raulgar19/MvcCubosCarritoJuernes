@@ -1,0 +1,45 @@
+﻿@model Cubo
+
+<h1>Editar Cubo</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" enctype="multipart/form-data">
+            <input type="hidden" name="IdCubo" value="@Model.IdCubo" />
+            <input type="hidden" name="Imagen" value="@Model.Imagen" />
+
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input name="Nombre" class="form-control" value="@Model.Nombre" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Modelo</label>
+                <input name="Modelo" class="form-control" value="@Model.Modelo" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Marca</label>
+                <input name="Marca" class="form-control" value="@Model.Marca" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Imagen Actual</label>
+                <div>
+                    <img src="~/images/@Model.Imagen" alt="@Model.Nombre" style="max-height: 150px; object-fit: contain;" />
+                </div>
+                <label class="form-label mt-2">Cambiar Imagen</label>
+                <input name="imagen" type="file" class="form-control" />
+                <small class="form-text text-muted">Deja vacío si no deseas cambiar la imagen</small>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Precio</label>
+                <input name="Precio" type="number" class="form-control" value="@Model.Precio" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+            <a asp-controller="Cubos" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

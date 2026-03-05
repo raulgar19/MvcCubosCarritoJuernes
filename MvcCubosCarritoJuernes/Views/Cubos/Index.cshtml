@@ -1,0 +1,31 @@
+﻿@model List<Cubo>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Cubos de Rubik</h1>
+    <a asp-controller="Cubos" asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Añadir Nuevo Cubo
+    </a>
+</div>
+
+<div class="row">
+    @foreach (var cubo in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="~/images/@cubo.Imagen" class="card-img-top" alt="@cubo.Nombre" style="height: 250px; object-fit: contain;">
+                <div class="card-body">
+                    <h5 class="card-title">@cubo.Nombre</h5>
+                    <p class="card-text">
+                        <strong>Modelo:</strong> @cubo.Modelo<br />
+                        <strong>Marca:</strong> @cubo.Marca<br />
+                        <strong>Precio:</strong> @cubo.Precio.ToString("C")
+                    </p>
+                    <div class="d-flex justify-content-between">
+                        <a asp-controller="Cubos" asp-action="Detalles" asp-route-id="@cubo.IdCubo" class="btn btn-info btn-sm">Detalles</a>
+                        <a asp-controller="Cubos" asp-action="Edit" asp-route-id="@cubo.IdCubo" class="btn btn-warning btn-sm">Editar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

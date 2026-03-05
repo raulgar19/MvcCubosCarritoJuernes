@@ -1,0 +1,41 @@
+﻿@model List<Cubo>
+
+<h1>Mis Favoritos</h1>
+<hr />
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-info">
+        <h4>No tienes favoritos</h4>
+        <p>No has añadido ningún cubo a tus favoritos. <a asp-controller="Cubos" asp-action="Index" class="alert-link">Explorar cubos</a></p>
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var cubo in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="~/images/@cubo.Imagen" class="card-img-top" alt="@cubo.Nombre" style="height: 250px; object-fit: contain;">
+                    <div class="card-body">
+                        <h5 class="card-title">@cubo.Nombre</h5>
+                        <p class="card-text">
+                            <strong>Modelo:</strong> @cubo.Modelo<br />
+                            <strong>Marca:</strong> @cubo.Marca<br />
+                            <strong>Precio:</strong> @cubo.Precio.ToString("C")
+                        </p>
+                        <div class="d-flex justify-content-between">
+                            <a asp-controller="Cubos" asp-action="AddCarrito" asp-route-id="@cubo.IdCubo" class="btn btn-primary btn-sm">Añadir al Carrito</a>
+                            <a asp-controller="Cubos" asp-action="DeleteFavorito" asp-route-id="@cubo.IdCubo" class="btn btn-danger btn-sm">Quitar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    
+    <div class="mt-4">
+        <a asp-controller="Cubos" asp-action="Index" class="btn btn-secondary">Volver a la Tienda</a>
+    </div>
+}

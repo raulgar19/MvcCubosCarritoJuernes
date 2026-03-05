@@ -1,0 +1,48 @@
+﻿@model Cubo
+
+<div class="row">
+    <div class="col-md-6">
+        <img src="~/images/@Model.Imagen" class="img-fluid rounded" alt="@Model.Nombre" style="max-height: 500px; object-fit: contain;">
+    </div>
+    <div class="col-md-6">
+        <h1>@Model.Nombre</h1>
+        <hr />
+        <div class="mb-3">
+            <h5>Detalles del Producto</h5>
+            <table class="table table-borderless">
+                <tbody>
+                    <tr>
+                        <td><strong>Modelo:</strong></td>
+                        <td>@Model.Modelo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Marca:</strong></td>
+                        <td>@Model.Marca</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Precio:</strong></td>
+                        <td><h3 class="text-success">@Model.Precio.ToString("C")</h3></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex gap-2 mb-3">
+            <a asp-controller="Cubos" asp-action="AddCarrito" asp-route-id="@Model.IdCubo" class="btn btn-primary btn-lg">
+                <i class="bi bi-cart-plus"></i> Añadir al Carrito
+            </a>
+            <a asp-controller="Cubos" asp-action="AddFavorito" asp-route-id="@Model.IdCubo" class="btn btn-success btn-lg">
+                <i class="bi bi-heart"></i> Añadir a Favoritos
+            </a>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a asp-controller="Cubos" asp-action="Edit" asp-route-id="@Model.IdCubo" class="btn btn-warning">
+                <i class="bi bi-pencil"></i> Editar
+            </a>
+            <a asp-controller="Cubos" asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Volver a la Lista
+            </a>
+        </div>
+    </div>
+</div>
